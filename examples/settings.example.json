@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "defaultAgent": "claude",
+  "defaultProfileByAgent": {
+    "claude": "native-claude",
+    "codex": "native-codex",
+    "agy": "native-agy",
+    "muse": "native-muse"
+  },
+  "remoteLaunchEnabled": true,
+  "autoStartDockDaemon": true
+}

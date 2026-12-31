@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+coverage/
+*.log
+*.dpapi
+.env
+.env.*
+.audit-local.json
+data/
+updates/
+core/
+*.exe
+*.zip
+.DS_Store
+Thumbs.db

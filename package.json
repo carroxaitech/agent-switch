@@ -1,0 +1,25 @@
+{
+  "name": "agent-switch",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal multi-Agent, multi-account workbench and quick-launch shell powered by Agent Remote Dock",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test tests",
+    "dev": "bun run packages/switch/src/main.ts",
+    "build": "bun run tools/build.ts",
+    "audit": "bun run tools/audit.ts",
+    "release": "bun run tools/package-release.ts"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.15",
+    "typescript": "^5.8.2"
+  }
+}

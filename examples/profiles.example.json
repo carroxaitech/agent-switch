@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "native-claude",
+      "rev": 1,
+      "label": "Claude Code (Native)",
+      "agent": "claude",
+      "mode": "native",
+      "remoteEnabled": true,
+      "clearProxyEnv": false,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "prof-claude-relay-example",
+      "rev": 1,
+      "label": "Claude Relay Example",
+      "agent": "claude",
+      "mode": "managed",
+      "providerId": "prov-claude-relay-example",
+      "accountId": "acc-claude-relay-example",
+      "modelId": "mod-claude-sonnet-example",
+      "remoteEnabled": true,
+      "clearProxyEnv": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    }
+  ]
+}
