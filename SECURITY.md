@@ -9,8 +9,9 @@ Agent Switch follows the **single-owner personal workbench** trust model shared 
 
 ## Credential Protection
 
-- API keys and tokens are **never** written in plaintext to `settings.json`, logs, or command-line arguments.
-- On Windows, stored secrets and Antigravity official OAuth snapshots are protected with `System.Security.Cryptography.ProtectedData` (`DataProtectionScope.CurrentUser`) and persisted as encrypted `.dpapi` blobs under `data/switch/`.
+- By default (`secretStorageMode: "dpapi"`), managed API keys and Antigravity official OAuth snapshots on Windows are protected with `System.Security.Cryptography.ProtectedData` (`DataProtectionScope.CurrentUser`) via stdin/stdout pipes and persisted as encrypted `.dpapi` blobs under `data/switch/` (with `0600` files on POSIX). Secrets are never printed to logs.
+- Optional 3-line `.cfg` files under `data/switch/profiles/*.cfg` (and explicit `secretStorageMode: "plaintext"` if configured) are local user-owned plaintext files for convenience; keep `data/` private and never commit it to public repositories.
+- When configuring Hub, Feishu, or Telegram credentials interactively under `[R]`, Agent Switch forwards the entered secret directly to the local `core/cdock.exe` subcommand without logging it; `cdock` persists channel credentials locally in `data/dock/config.json`.
 - Ephemeral runtime files (`session-*.settings.json`, `session-*.env`) are created with restricted permissions (`0600` on POSIX) only at launch time and cleaned up on exit or failure.
 - Missing credentials or expired official accounts fail explicitly with zero silent fallback.
 

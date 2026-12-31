@@ -38,7 +38,7 @@ if (!existsSync(shellExe)) {
   if (buildProc.exitCode !== 0) process.exit(buildProc.exitCode || 1);
 }
 
-// 纯 ASCII + CRLF 批处理入口，避免 Windows cmd.exe 因编码或 LF 报错
+// START_BAT 为纯 ASCII + CRLF；STOP_BAT 为 UTF-8（配合 chcp 65001）+ CRLF
 const START_BAT = [
   "@echo off",
   "setlocal",

@@ -45,6 +45,7 @@ Working across multiple AI coding CLIs, multiple official accounts, and third-pa
    - **`[1–4]`** (or `↑`/`↓` + `Enter`): Launch Claude Code / Codex CLI / Antigravity / Muse Code with your active profile.
    - **`[5]` Switch Config**: Add/switch official accounts, pick `.cfg` relays, or delete accounts.
    - **`[D]` Directory**: Switch or pin working directories.
+   - **`[W]` Sessions**: View active Dock sessions.
    - **`[R]` Remote**: Configure Hub / Feishu / Telegram, manage the Dock daemon, and scan the pairing QR code.
    - **`[U]` Update**: Check and apply Shell/Core updates.
 3. Double-click **`stop.bat`** whenever you want to cleanly stop the background Dock daemon (prints status and closes after 3s).

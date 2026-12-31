@@ -31,8 +31,8 @@ Even when the Agent Switch interactive menu is closed, Mobile PWA, Feishu, and T
 Dock Daemon invokes two controlled subcommands:
 
 1. **`agent-switch list-profiles --remote-only --json`**
-   Returns sanitized `RemoteProfileSummary[]` (`id`, `rev`, `agent`, `label`, `mode`, `summary`, `isDefault`) — **no secrets and no local file paths**.
-2. **`agent-switch resolve --profile <id> --cwd <dir> [--continue] --json`**
-   Applies official account snapshot injection (if needed) or materializes ephemeral third-party runtime files locally, then returns controlled overrides (`settingsPath`, `model`, `envFile`, `clearProxyEnv`, `clearAuthEnv`, `windowTitle`).
+   Returns `{ ok, profiles: RemoteProfileSummary[] }` (`id`, `rev`, `agent`, `label`, `mode`, `summary`, `isDefault`) — **no secrets and no local file paths**.
+2. **`agent-switch resolve --profile=<id> --cwd=<dir> --remote --json [--continue]`**
+   Enforces `remoteEnabled === true` via `--remote` and uses `--flag=value` syntax to prevent option injection. Applies official account snapshot injection (if needed) or materializes ephemeral third-party runtime files locally, then returns `{ ok, launchId, agent, profileId, profileRev, profileLabel, summary, windowTitle, overrides }` where `overrides` contains controlled fields (`settingsPath`, `model`, `envFile`, `clearProxyEnv`, `clearAuthEnv`).
 
 If resolution fails (for example, missing API key or unlogged official account), Dock rejects `session.open` explicitly and **never silently falls back** to another account or provider.
